@@ -1,0 +1,70 @@
+<Window x:Class="KenoGUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Szelvények kezelése" Height="600" Width="950"
+        Background="#FFF5F0E8">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Name="btnBetoltes" Content="Szelvények betöltése" Width="160" Height="30" Margin="0,0,5,0"
+                    Click="BtnBetoltes_Click" Background="#FFD0C8B8"/>
+            <Button Name="btnSorsolas" Content="Napi sorsolás" Width="120" Height="30"
+                    Click="BtnSorsolas_Click" Background="#FFD0C8B8"/>
+        </StackPanel>
+
+        <ListBox Name="lstSzelvenyek" Grid.Row="1" Grid.Column="0" Margin="0,5,5,5"
+                 SelectionChanged="LstSzelvenyek_SelectionChanged"
+                 Background="#FFFFF8F0" FontFamily="Consolas" FontSize="11"/>
+
+        <ListBox Name="lstSorsolas" Grid.Row="1" Grid.Column="1" Margin="0,5,5,5"
+                 Background="#FFFFF8F0" FontSize="12"/>
+
+        <Grid Name="gridKeno" Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" Margin="5,5,0,0"
+              Background="#FF228B22" ShowGridLines="False">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="Szorzó:  " FontSize="14" VerticalAlignment="Center"/>
+            <TextBlock Name="txtSzorzo" Text="" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+            <TextBlock Text="Nyeremény:  " FontSize="22" VerticalAlignment="Center"/>
+            <TextBlock Name="txtNyeremeny" Text="" FontSize="28" FontWeight="Bold" Foreground="Red" VerticalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
